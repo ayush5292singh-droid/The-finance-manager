@@ -9,120 +9,62 @@
 
 <body>
 
-<!-- ================= LOCK SCREEN ================= -->
+<!-- PASSWORD -->
 
-<section id="lockScreen" class="lock-screen">
-
-    <div class="glow glow-one"></div>
-    <div class="glow glow-two"></div>
+<div id="lockScreen">
 
     <div class="lock-card">
 
-        <div class="lock-logo">
-            <div class="lock-symbol">🔐</div>
-        </div>
+        <div class="lock-icon">🔐</div>
 
-        <div class="brand-small">PERSONAL FINANCE</div>
+        <p class="mini-title">PERSONAL FINANCE</p>
 
         <h1>Finance<br><span>Manager</span></h1>
 
-        <p class="tagline">
+        <p class="subtitle">
             Smart money. Better decisions.
         </p>
 
-        <div class="password-box">
+        <input
+            id="passwordInput"
+            type="password"
+            placeholder="Enter password"
+        >
 
-            <input
-                type="password"
-                id="passwordInput"
-                placeholder="Enter your password"
-                autocomplete="off"
-            >
-
-        </div>
-
-        <button id="unlockButton" class="unlock-button">
-            <span>Unlock</span>
-            <span class="arrow">→</span>
+        <button id="unlockButton">
+            Unlock →
         </button>
 
         <p id="errorMessage"></p>
 
-        <div class="secure-text">
-            🔒 Your finances stay private
-        </div>
-
     </div>
 
-</section>
+</div>
 
 
-<!-- ================= MAIN APP ================= -->
+<!-- MAIN APP -->
 
-<main id="mainApp" class="main-app">
+<div id="mainApp">
 
-    <div class="background-glow"></div>
+    <header>
 
-    <!-- HEADER -->
+        <div>
 
-    <header class="header">
-
-        <div class="header-text">
-
-            <p class="eyebrow">WELCOME BACK</p>
+            <p class="mini-title">WELCOME BACK</p>
 
             <h1>
                 Finance<br>
                 <span>Manager</span>
             </h1>
 
-            <p class="header-description">
+            <p class="subtitle">
                 Take control of your money.
             </p>
 
         </div>
 
-        <!-- ROBOT -->
-
-        <div class="robot-area">
-
-            <div class="robot-glow"></div>
-
-            <div class="robot">
-
-                <div class="antenna"></div>
-
-                <div class="robot-head">
-
-                    <div class="ear left-ear"></div>
-                    <div class="ear right-ear"></div>
-
-                    <div class="robot-face">
-
-                        <div class="eyes">
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="robot-mouth"></div>
-
-                    </div>
-
-                </div>
-
-                <div class="robot-body">
-
-                    <div class="chest-screen">₹</div>
-
-                    <div class="body-light"></div>
-
-                </div>
-
-                <div class="robot-arm arm-left"></div>
-                <div class="robot-arm arm-right"></div>
-
-            </div>
-
+        <div class="robot">
+            🤖
         </div>
 
     </header>
@@ -130,43 +72,22 @@
 
     <!-- BALANCE -->
 
-    <section class="balance-card">
+    <div class="balance-card">
 
-        <div class="card-top">
-
-            <div>
-                <p class="card-label">TOTAL BALANCE</p>
-
-                <div class="balance-status">
-                    <span class="status-dot"></span>
-                    Available
-                </div>
-            </div>
-
-            <div class="balance-icon">₹</div>
-
-        </div>
+        <p>TOTAL BALANCE</p>
 
         <h2 id="balance">₹0</h2>
 
-        <div class="balance-bottom">
+        <small>Available balance</small>
 
-            <span>Current available balance</span>
-
-            <span class="trend">↗ 0%</span>
-
-        </div>
-
-    </section>
+    </div>
 
 
     <!-- SALARY -->
 
-    <section class="salary-card">
+    <div class="salary-card">
 
-        <div class="salary-icon">💼</div>
-
-        <div class="salary-info">
+        <div>
 
             <p>MONTHLY SALARY</p>
 
@@ -175,111 +96,149 @@
         </div>
 
         <button id="salaryButton">
-            <span>+</span>
-            Add
+            + Add
         </button>
 
-    </section>
+    </div>
 
 
-    <!-- EXPENSE -->
+    <!-- EXPENSES -->
 
-    <section class="expenses-section">
+    <div class="section">
 
-        <div class="section-header">
+        <div class="section-title">
 
             <div>
-                <p class="eyebrow">MONEY TRACKER</p>
+
+                <p class="mini-title">MONEY TRACKER</p>
+
                 <h2>Expenses</h2>
+
             </div>
 
-            <button class="add-expense-button">
+            <button
+                id="addExpenseButton"
+                class="plus-button">
                 +
             </button>
 
         </div>
 
+
+        <!-- EXPENSE FORM -->
+
+        <div
+            id="expenseForm"
+            class="expense-form">
+
+            <h3>Add New Expense</h3>
+
+            <label>Expense Title</label>
+
+            <input
+                id="expenseTitle"
+                type="text"
+                placeholder="e.g. School fees"
+            >
+
+            <label>Amount Spent</label>
+
+            <input
+                id="expenseAmount"
+                type="number"
+                placeholder="e.g. 800"
+            >
+
+            <div class="form-buttons">
+
+                <button id="cancelExpense">
+                    Cancel
+                </button>
+
+                <button id="saveExpense">
+                    Save Expense
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPENSE LIST -->
+
         <div id="expenseContainer">
 
             <div class="empty-card">
 
-                <div class="empty-icon">
-                    ✦
-                </div>
+                💸
 
                 <h3>No expenses yet</h3>
 
                 <p>
-                    Your saved expenses will appear here.
+                    Add your first expense.
                 </p>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
 
 
     <!-- NOTES -->
 
-    <section class="notes-card">
+    <div class="notes-card">
 
-        <div class="section-header">
+        <div class="section-title">
 
             <div>
-                <p class="eyebrow">PERSONAL SPACE</p>
+
+                <p class="mini-title">
+                    PERSONAL SPACE
+                </p>
+
                 <h2>My Notes</h2>
+
             </div>
 
-            <div class="notes-symbol">
-                ✎
-            </div>
+            <span>📝</span>
 
         </div>
 
         <textarea
             id="notes"
-            placeholder="Write something important..."
+            placeholder="Write something..."
         ></textarea>
 
         <button id="saveNotes">
             Save Note
         </button>
 
-    </section>
+    </div>
 
 
-    <!-- NAVIGATION -->
+    <!-- NAV -->
 
-    <nav class="bottom-nav">
+    <nav>
 
-        <button class="nav-item active">
-
-            <span>⌂</span>
-
+        <button class="active">
+            🏠
             <small>Home</small>
-
         </button>
 
-        <button class="nav-item">
-
-            <span>▣</span>
-
+        <button>
+            💳
             <small>Expenses</small>
-
         </button>
 
-        <button class="nav-item">
-
-            <span>◔</span>
-
+        <button>
+            📊
             <small>Stats</small>
-
         </button>
 
     </nav>
 
-</main>
+</div>
 
 
 <script src="script.js"></script>
