@@ -1,247 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Finance Manager</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- PASSWORD -->
+    <!-- ================= LOCK SCREEN ================= -->
 
-<div id="lockScreen">
+    <section id="lockScreen">
 
-    <div class="lock-card">
+        <div class="lock-background"></div>
 
-        <div class="lock-icon">🔐</div>
+        <div class="lock-card">
 
-        <p class="mini-title">PERSONAL FINANCE</p>
+            <div class="lock-icon">
+                🔐
+            </div>
 
-        <h1>Finance<br><span>Manager</span></h1>
-
-        <p class="subtitle">
-            Smart money. Better decisions.
-        </p>
-
-        <input
-            id="passwordInput"
-            type="password"
-            placeholder="Enter password"
-        >
-
-        <button id="unlockButton">
-            Unlock →
-        </button>
-
-        <p id="errorMessage"></p>
-
-    </div>
-
-</div>
-
-
-<!-- MAIN APP -->
-
-<div id="mainApp">
-
-    <header>
-
-        <div>
-
-            <p class="mini-title">WELCOME BACK</p>
+            <p class="label">
+                PERSONAL FINANCE
+            </p>
 
             <h1>
-                Finance<br>
+                Finance
                 <span>Manager</span>
             </h1>
 
             <p class="subtitle">
-                Take control of your money.
+                Smart money. Better decisions.
             </p>
 
-        </div>
+            <input
+                id="passwordInput"
+                type="password"
+                placeholder="Enter password"
+                autocomplete="off"
+            >
 
-        <div class="robot">
-            🤖
-        </div>
-
-    </header>
-
-
-    <!-- BALANCE -->
-
-    <div class="balance-card">
-
-        <p>TOTAL BALANCE</p>
-
-        <h2 id="balance">₹0</h2>
-
-        <small>Available balance</small>
-
-    </div>
-
-
-    <!-- SALARY -->
-
-    <div class="salary-card">
-
-        <div>
-
-            <p>MONTHLY SALARY</p>
-
-            <h2 id="salary">₹0</h2>
-
-        </div>
-
-        <button id="salaryButton">
-            + Add
-        </button>
-
-    </div>
-
-
-    <!-- EXPENSES -->
-
-    <div class="section">
-
-        <div class="section-title">
-
-            <div>
-
-                <p class="mini-title">MONEY TRACKER</p>
-
-                <h2>Expenses</h2>
-
-            </div>
-
-            <button
-                id="addExpenseButton"
-                class="plus-button">
-                +
+            <button id="unlockButton">
+                Unlock
+                <span>→</span>
             </button>
 
-        </div>
+            <p id="errorMessage"></p>
 
-
-        <!-- EXPENSE FORM -->
-
-        <div
-            id="expenseForm"
-            class="expense-form">
-
-            <h3>Add New Expense</h3>
-
-            <label>Expense Title</label>
-
-            <input
-                id="expenseTitle"
-                type="text"
-                placeholder="e.g. School fees"
-            >
-
-            <label>Amount Spent</label>
-
-            <input
-                id="expenseAmount"
-                type="number"
-                placeholder="e.g. 800"
-            >
-
-            <div class="form-buttons">
-
-                <button id="cancelExpense">
-                    Cancel
-                </button>
-
-                <button id="saveExpense">
-                    Save Expense
-                </button>
-
-            </div>
+            <small class="secure">
+                🔒 Your finances are private
+            </small>
 
         </div>
 
-
-        <!-- EXPENSE LIST -->
-
-        <div id="expenseContainer">
-
-            <div class="empty-card">
-
-                💸
-
-                <h3>No expenses yet</h3>
-
-                <p>
-                    Add your first expense.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
+    </section>
 
 
-    <!-- NOTES -->
+    <!-- ================= MAIN APP ================= -->
 
-    <div class="notes-card">
+    <main id="mainApp">
 
-        <div class="section-title">
+        <!-- HEADER -->
+
+        <header class="app-header">
 
             <div>
 
-                <p class="mini-title">
-                    PERSONAL SPACE
+                <p class="label">
+                    WELCOME BACK
                 </p>
 
-                <h2>My Notes</h2>
+                <h1>
+                    Finance
+                    <span>Manager</span>
+                </h1>
+
+                <p class="subtitle">
+                    Take control of your money.
+                </p>
 
             </div>
 
-            <span>📝</span>
 
-        </div>
+            <!-- ROBOT -->
 
-        <textarea
-            id="notes"
-            placeholder="Write something..."
-        ></textarea>
+            <div class="robot-container">
 
-        <button id="saveNotes">
-            Save Note
-        </button>
+                <div class="robot-glow"></div>
 
-    </div>
+                <div class="robot">
+
+                    <div class="robot-antenna">
+                        <div></div>
+                    </div>
+
+                    <div class="robot-head">
+
+                        <div class="robot-eyes">
+
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="robot-mouth"></div>
+
+                    </div>
+
+                    <div class="robot-body">
+
+                        <div class="robot-screen">
+                            ₹
+                        </div>
+
+                        <div class="robot-light"></div>
+
+                    </div>
+
+                    <div class="robot-arm left"></div>
+                    <div class="robot-arm right"></div>
+
+                </div>
+
+            </div>
+
+        </header>
 
 
-    <!-- NAV -->
+        <!-- ================= BALANCE ================= -->
 
-    <nav>
+        <section class="balance-card">
 
-        <button class="active">
-            🏠
-            <small>Home</small>
-        </button>
+            <div class="balance-top">
 
-        <button>
-            💳
-            <small>Expenses</small>
-        </button>
+                <div>
 
-        <button>
-            📊
-            <small>Stats</small>
-        </button>
+                    <p>
+                        TOTAL BALANCE
+                    </p>
 
-    </nav>
+                    <span class="available">
+                        <i></i>
+                        Available
+                    </span>
 
-</div>
+                </div>
+
+                <div class="currency">
+                    ₹
+                </div>
+
+            </div>
 
 
-<script src="script.js"></script>
+            <h2 id="balance">
+                ₹0
+            </h2>
+
+            <div class="balance-bottom">
+
+                <span>
+                    Current available balance
+                </span>
+
+                <span>
+                    ↗
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SALARY ================= -->
+
+        <section class="salary-card">
+
+            <div class="salary-icon">
+                💼
+            </div>
+
+            <div class="salary-info">
+
+                <p>
+                    MONTHLY SALARY
+                </p>
+
+                <h2 id="salary">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <button id="salaryButton">
+                + Add
+            </button>
+
+        </section>
+
+
+        <!-- ================= EXPENSES ================= -->
+
+        <section class="expenses-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <p class="label">
+                        MONEY TRACKER
+                    </p>
+
+                    <h2>
+                        Expenses
+                    </h2>
+
+                </div>
+
+                <button
+                    id="addExpenseButton"
+                    class="add-button">
+
+                    +
+
+                </button>
+
+            </div>
+
+
+            <!-- ADD EXPENSE FORM -->
+
+            <div
+                id="expenseForm"
+                class="expense-form">
+
+                <h3>
+                    Add New Expense
+                </h3>
+
+                <label>
+                    Expense Title
+                </label>
+
+                <input
+                    id="expenseTitle"
+                    type="text"
+                    placeholder="e.g. Food"
+                >
+
+
+                <label>
+                    Amount Spent
+                </label>
+
+                <input
+                    id="expenseAmount"
+                    type="number"
+                    placeholder="e.g. 500"
+                >
+
+
+                <div class="form-buttons">
+
+                    <button
+                        id="cancelExpense"
+                        class="cancel-button">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        id="saveExpense"
+                        class="save-expense">
+
+                        Save Expense
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPENSE CARDS -->
+
+            <div id="expenseContainer">
+
+                <div class="empty-card">
+
+                    <div class="empty-icon">
+                        💸
+                    </div>
+
+                    <h3>
+                        No expenses yet
+                    </h3>
+
+                    <p>
+                        Add your first expense to start
+                        tracking your money.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTES ================= -->
+
+        <section class="notes-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <p class="label">
+                        PERSONAL SPACE
+                    </p>
+
+                    <h2>
+                        My Notes
+                    </h2>
+
+                </div>
+
+                <div class="notes-icon">
+                    📝
+                </div>
+
+            </div>
+
+
+            <textarea
+                id="notes"
+                placeholder="Write something important..."
+            ></textarea>
+
+
+            <button id="saveNotes">
+                Save Note
+            </button>
+
+        </section>
+
+
+        <!-- ================= NAVIGATION ================= -->
+
+        <nav class="bottom-nav">
+
+            <button class="nav-button active">
+
+                <span>⌂</span>
+
+                <small>
+                    Home
+                </small>
+
+            </button>
+
+
+            <button class="nav-button">
+
+                <span>▣</span>
+
+                <small>
+                    Expenses
+                </small>
+
+            </button>
+
+
+            <button class="nav-button">
+
+                <span>◔</span>
+
+                <small>
+                    Stats
+                </small>
+
+            </button>
+
+        </nav>
+
+    </main>
+
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
