@@ -1,68 +1,47 @@
-const PASSWORD = "7890";
-
-const lockScreen = document.getElementById("lockScreen");
-const mainApp = document.getElementById("mainApp");
-
-const passwordInput = document.getElementById("passwordInput");
-const unlockButton = document.getElementById("unlockButton");
-const errorMessage = document.getElementById("errorMessage");
-
-const salaryButton = document.getElementById("salaryButton");
-const salaryDisplay = document.getElementById("salary");
-const balanceDisplay = document.getElementById("balance");
-
-const addExpenseButton =
-    document.getElementById("addExpenseButton");
-
-const expenseForm =
-    document.getElementById("expenseForm");
-
-const expenseTitle =
-    document.getElementById("expenseTitle");
-
-const expenseAmount =
-    document.getElementById("expenseAmount");
-
-const saveExpense =
-    document.getElementById("saveExpense");
-
-const cancelExpense =
-    document.getElementById("cancelExpense");
-
-const expenseContainer =
-    document.getElementById("expenseContainer");
-
-const notes =
-    document.getElementById("notes");
-
-const saveNotes =
-    document.getElementById("saveNotes");
-
-
-/* ================= DATA ================= */
-
-let salary =
-    Number(localStorage.getItem("financeSalary")) || 0;
-
-let expenses =
-    JSON.parse(
-        localStorage.getItem("financeExpenses")
-    ) || [];
+/* =====================================================
+   FINANCE MANAGER
+   PART 1 + PART 2
+===================================================== */
 
 
 /* ================= PASSWORD ================= */
 
-function unlock() {
+const PASSWORD = "7890";
 
-    if (passwordInput.value === PASSWORD) {
+
+const lockScreen =
+    document.getElementById("lockScreen");
+
+const mainApp =
+    document.getElementById("mainApp");
+
+const passwordInput =
+    document.getElementById("passwordInput");
+
+const unlockButton =
+    document.getElementById("unlockButton");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+
+function unlockApp() {
+
+    const enteredPassword =
+        passwordInput.value;
+
+    if (enteredPassword === PASSWORD) {
 
         lockScreen.style.display = "none";
+
         mainApp.style.display = "block";
+
+        errorMessage.textContent = "";
 
     } else {
 
         errorMessage.textContent =
-            "Wrong password.";
+            "Incorrect password.";
 
         passwordInput.value = "";
 
@@ -70,168 +49,312 @@ function unlock() {
     }
 }
 
-unlockButton.addEventListener("click", unlock);
 
-passwordInput.addEventListener("keydown", function(event) {
+unlockButton.addEventListener(
+    "click",
+    unlockApp
+);
 
-    if (event.key === "Enter") {
-        unlock();
+
+passwordInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            unlockApp();
+
+        }
+
     }
+);
 
-});
+
+/* ================= SALARY ================= */
+
+const salaryButton =
+    document.getElementById("salaryButton");
+
+const salaryDisplay =
+    document.getElementById("salary");
+
+
+let salary =
+    Number(
+        localStorage.getItem("financeSalary")
+    ) || 0;
+
+
+salaryButton.addEventListener(
+    "click",
+    function() {
+
+        const input =
+            prompt(
+                "Enter your monthly salary:"
+            );
+
+
+        if (input === null) {
+            return;
+        }
+
+
+        const amount =
+            Number(input);
+
+
+        if (
+            isNaN(amount) ||
+            amount < 0
+        ) {
+
+            alert(
+                "Please enter a valid amount."
+            );
+
+            return;
+        }
+
+
+        salary = amount;
+
+
+        localStorage.setItem(
+            "financeSalary",
+            salary
+        );
+
+
+        updateBalance();
+
+    }
+);
+
+
+/* ================= EXPENSE DATA ================= */
+
+let expenses =
+    JSON.parse(
+        localStorage.getItem(
+            "financeExpenses"
+        )
+    ) || [];
+
+
+/* ================= ELEMENTS ================= */
+
+const balanceDisplay =
+    document.getElementById("balance");
+
+const addExpenseButton =
+    document.getElementById(
+        "addExpenseButton"
+    );
+
+const expenseForm =
+    document.getElementById(
+        "expenseForm"
+    );
+
+const expenseTitle =
+    document.getElementById(
+        "expenseTitle"
+    );
+
+const expenseAmount =
+    document.getElementById(
+        "expenseAmount"
+    );
+
+const saveExpense =
+    document.getElementById(
+        "saveExpense"
+    );
+
+const cancelExpense =
+    document.getElementById(
+        "cancelExpense"
+    );
+
+const expenseContainer =
+    document.getElementById(
+        "expenseContainer"
+    );
 
 
 /* ================= BALANCE ================= */
 
-function calculateExpenses() {
+function getTotalExpenses() {
 
-    return expenses.reduce(
-        function(total, expense) {
-            return total + expense.amount;
-        },
-        0
+    let total = 0;
+
+
+    expenses.forEach(
+        function(expense) {
+
+            total += expense.amount;
+
+        }
     );
+
+
+    return total;
 }
 
 
 function updateBalance() {
 
     const totalExpenses =
-        calculateExpenses();
+        getTotalExpenses();
+
 
     const balance =
         salary - totalExpenses;
 
-    balanceDisplay.textContent =
-        "₹" + balance.toLocaleString("en-IN");
 
     salaryDisplay.textContent =
-        "₹" + salary.toLocaleString("en-IN");
+        "₹" +
+        salary.toLocaleString("en-IN");
+
+
+    balanceDisplay.textContent =
+        "₹" +
+        balance.toLocaleString("en-IN");
 }
 
 
-/* ================= SALARY ================= */
+/* ================= OPEN EXPENSE FORM ================= */
 
-salaryButton.addEventListener("click", function() {
+addExpenseButton.addEventListener(
+    "click",
+    function() {
 
-    const amount =
-        prompt("Enter your monthly salary:");
+        if (
+            expenseForm.style.display ===
+            "block"
+        ) {
 
-    if (amount === null) {
-        return;
+            expenseForm.style.display =
+                "none";
+
+        } else {
+
+            expenseForm.style.display =
+                "block";
+
+            expenseTitle.focus();
+
+        }
+
     }
-
-    const value = Number(amount);
-
-    if (isNaN(value) || value < 0) {
-
-        alert("Please enter a valid amount.");
-
-        return;
-    }
-
-    salary = value;
-
-    localStorage.setItem(
-        "financeSalary",
-        salary
-    );
-
-    updateBalance();
-
-});
-
-
-/* ================= OPEN FORM ================= */
-
-addExpenseButton.addEventListener("click", function() {
-
-    expenseForm.style.display = "block";
-
-    expenseTitle.focus();
-
-});
+);
 
 
 /* ================= CANCEL ================= */
 
-cancelExpense.addEventListener("click", function() {
+cancelExpense.addEventListener(
+    "click",
+    function() {
 
-    expenseForm.style.display = "none";
+        expenseForm.style.display =
+            "none";
 
-    expenseTitle.value = "";
-    expenseAmount.value = "";
+        expenseTitle.value = "";
 
-});
+        expenseAmount.value = "";
+
+    }
+);
 
 
 /* ================= SAVE EXPENSE ================= */
 
-saveExpense.addEventListener("click", function() {
+saveExpense.addEventListener(
+    "click",
+    function() {
 
-    const title =
-        expenseTitle.value.trim();
+        const title =
+            expenseTitle.value.trim();
 
-    const amount =
-        Number(expenseAmount.value);
 
-    if (title === "") {
+        const amount =
+            Number(
+                expenseAmount.value
+            );
 
-        alert("Please enter an expense title.");
 
-        return;
+        if (title === "") {
+
+            alert(
+                "Please enter an expense title."
+            );
+
+            return;
+        }
+
+
+        if (
+            isNaN(amount) ||
+            amount <= 0
+        ) {
+
+            alert(
+                "Please enter a valid amount."
+            );
+
+            return;
+        }
+
+
+        const expense = {
+
+            id: Date.now(),
+
+            title: title,
+
+            amount: amount,
+
+            date:
+                new Date()
+                    .toLocaleDateString(
+                        "en-IN",
+                        {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric"
+                        }
+                    )
+
+        };
+
+
+        expenses.unshift(expense);
+
+
+        localStorage.setItem(
+            "financeExpenses",
+            JSON.stringify(expenses)
+        );
+
+
+        expenseTitle.value = "";
+
+        expenseAmount.value = "";
+
+        expenseForm.style.display =
+            "none";
+
+
+        updateBalance();
+
+        displayExpenses();
+
     }
-
-    if (isNaN(amount) || amount <= 0) {
-
-        alert("Please enter a valid amount.");
-
-        return;
-    }
+);
 
 
-    const newExpense = {
-
-        id: Date.now(),
-
-        title: title,
-
-        amount: amount,
-
-        date: new Date().toLocaleDateString(
-            "en-IN",
-            {
-                day: "numeric",
-                month: "short"
-            }
-        )
-
-    };
-
-
-    expenses.unshift(newExpense);
-
-
-    localStorage.setItem(
-        "financeExpenses",
-        JSON.stringify(expenses)
-    );
-
-
-    expenseTitle.value = "";
-    expenseAmount.value = "";
-
-    expenseForm.style.display = "none";
-
-
-    updateBalance();
-
-    displayExpenses();
-
-});
-
-
-/* ================= DISPLAY ================= */
+/* ================= DISPLAY EXPENSES ================= */
 
 function displayExpenses() {
 
@@ -241,11 +364,18 @@ function displayExpenses() {
 
             <div class="empty-card">
 
-                💸
+                <div class="empty-icon">
+                    💸
+                </div>
 
-                <h3>No expenses yet</h3>
+                <h3>
+                    No expenses yet
+                </h3>
 
-                <p>Add your first expense.</p>
+                <p>
+                    Add your first expense to
+                    start tracking your money.
+                </p>
 
             </div>
 
@@ -258,131 +388,186 @@ function displayExpenses() {
     expenseContainer.innerHTML = "";
 
 
-    expenses.forEach(function(expense) {
+    expenses.forEach(
+        function(expense) {
 
-        const card =
-            document.createElement("div");
+            const card =
+                document.createElement(
+                    "div"
+                );
 
-        card.className = "expense-card";
+
+            card.className =
+                "expense-card";
 
 
-        card.innerHTML = `
+            card.innerHTML = `
 
-            <div class="expense-left">
+                <div class="expense-left">
 
-                <div class="expense-icon">
-                    💸
+                    <div class="expense-icon">
+                        💸
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            ${escapeHTML(
+                                expense.title
+                            )}
+                        </h3>
+
+                        <p>
+                            ${expense.date}
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div>
 
-                    <h3>
-                        ${expense.title}
-                    </h3>
+                <div class="expense-right">
 
-                    <p>
-                        ${expense.date}
-                    </p>
+                    <strong>
+                        -₹${expense.amount
+                            .toLocaleString("en-IN")}
+                    </strong>
+
+                    <button
+                        class="delete-expense"
+                        data-id="${expense.id}">
+
+                        ×
+
+                    </button>
 
                 </div>
 
-            </div>
+            `;
 
 
-            <div class="expense-right">
+            expenseContainer.appendChild(
+                card
+            );
 
-                <strong>
-                    -₹${expense.amount.toLocaleString("en-IN")}
-                </strong>
+        }
+    );
 
-                <button
-                    class="delete-expense"
-                    data-id="${expense.id}">
-                    ×
-                </button>
-
-            </div>
-
-        `;
-
-
-        expenseContainer.appendChild(card);
-
-    });
-
-
-    /* DELETE */
 
     document
-        .querySelectorAll(".delete-expense")
-        .forEach(function(button) {
+        .querySelectorAll(
+            ".delete-expense"
+        )
+        .forEach(
+            function(button) {
 
-            button.addEventListener(
-                "click",
-                function() {
+                button.addEventListener(
+                    "click",
+                    function() {
 
-                    const id =
-                        Number(this.dataset.id);
+                        const id =
+                            Number(
+                                this.dataset.id
+                            );
 
-                    expenses =
-                        expenses.filter(
-                            function(expense) {
-                                return expense.id !== id;
-                            }
+
+                        expenses =
+                            expenses.filter(
+                                function(expense) {
+
+                                    return (
+                                        expense.id !== id
+                                    );
+
+                                }
+                            );
+
+
+                        localStorage.setItem(
+                            "financeExpenses",
+                            JSON.stringify(
+                                expenses
+                            )
                         );
 
 
-                    localStorage.setItem(
-                        "financeExpenses",
-                        JSON.stringify(expenses)
-                    );
+                        updateBalance();
+
+                        displayExpenses();
+
+                    }
+                );
+
+            }
+        );
+
+}
 
 
-                    updateBalance();
+/* ================= SECURITY HELPER ================= */
 
-                    displayExpenses();
+function escapeHTML(text) {
 
-                }
-            );
+    const div =
+        document.createElement("div");
 
-        });
+    div.textContent = text;
 
+    return div.innerHTML;
 }
 
 
 /* ================= NOTES ================= */
 
-const savedNotes =
-    localStorage.getItem("financeNotes");
+const notes =
+    document.getElementById("notes");
 
-if (savedNotes) {
+const saveNotes =
+    document.getElementById("saveNotes");
+
+
+const savedNotes =
+    localStorage.getItem(
+        "financeNotes"
+    );
+
+
+if (savedNotes !== null) {
 
     notes.value = savedNotes;
 
 }
 
 
-saveNotes.addEventListener("click", function() {
+saveNotes.addEventListener(
+    "click",
+    function() {
 
-    localStorage.setItem(
-        "financeNotes",
-        notes.value
-    );
+        localStorage.setItem(
+            "financeNotes",
+            notes.value
+        );
 
-    saveNotes.textContent =
-        "✓ Saved";
-
-    setTimeout(function() {
 
         saveNotes.textContent =
-            "Save Note";
-
-    }, 1500);
-
-});
+            "✓ Saved";
 
 
-/* ================= START ================= */
+        setTimeout(
+            function() {
+
+                saveNotes.textContent =
+                    "Save Note";
+
+            },
+            1500
+        );
+
+    }
+);
+
+
+/* ================= START APP ================= */
 
 updateBalance();
 
